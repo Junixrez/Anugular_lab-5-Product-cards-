@@ -1,0 +1,23 @@
+<div class="card product-card position-relative">
+  @if (product.availabilityStatus === "In Stock") {
+  <span class="badge-stock">In stock</span>
+  }@else {
+  <span class="badge-low-stock">Low Stock</span>
+  }
+  <img [src]="product.thumbnail" class="card-img-top product-img" [alt]="product.title" />
+  <div class="card-body text-center">
+    <h5 class="card-title mb-1">{{ product.title }}</h5>
+    <p class="text-muted mb-2 small">{{ product.description }}</p>
+    <div class="rating mb-2">
+      @for (i of getFilledStars(product.rating); track i) {
+      <i class="fas fa-star text-warning"></i>
+      }
+      <!-- __________________________________________ -->
+      @for (i of getEmptyStars(product.rating); track i) {
+      <i class="far fa-star text-warning"></i>
+      }
+    </div>
+    <p class="price">${{ product.price }}</p>
+    <button class="btn btn-success w-100 mt-2" (click)="viewDetails()">View details</button>
+  </div>
+</div>
